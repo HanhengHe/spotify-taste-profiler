@@ -27,4 +27,4 @@ For an as-of date of December 11, 2026, complete local days are December 4–10 
 
 ## Input acquisition
 
-This version has no Spotify account connector, automated history import, or account-level API calls. Users may privately review their own Spotify interface or account data and write observations in their own words. The skill accepts these observations, not raw API responses, exports, audio or credentials. Do not claim the AI can obtain any absent period automatically.
+Follow [data acquisition](data-acquisition.md). Automatically retrieve listening evidence from an authorized source when available; preserve actual coverage and timestamps. This repository does not supply a Spotify OAuth connector or direct API-to-AI integration. Manual preference notes are an explicitly selected fallback only. Do not request a questionnaire simply because a source is unavailable.

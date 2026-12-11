@@ -13,20 +13,22 @@ A Markdown-only AI skill that turns your own music preferences into a short, cop
 
 ## Quick start
 
+**Automatic acquisition is the intended workflow.** See [data acquisition](references/data-acquisition.md) for the source requirements. This Markdown skill cannot itself create an authenticated connection or bypass a provider's terms. Direct Spotify API-to-AI profiling is not currently supported; manual mode is optional, not a default questionnaire.
+
 1. Open ChatGPT or another assistant that can read this repository. Ask it to read [SKILL.md](SKILL.md) and its linked references. Alternatively, paste those files into your chat or load them into a compatible Agent Skills runtime.
-2. Privately provide your own observations using the [input template](templates/preference-input.md). Free-form notes are also fine. Review your Spotify listening history and Liked Songs yourself if helpful, and describe what you actually enjoyed, skipped, or are tired of hearing.
+2. Ask the assistant to discover and use an authorized listening-data source first. If one is unavailable, it should explain the exact connection or permission blocker. Use the [input template](templates/preference-input.md) only if you explicitly prefer manual mode.
 3. Ask for a balanced, recent-mood, or break-the-bubble discovery prompt.
 4. Copy the generated prompt into the **AI music assistant** in your existing radio dashboard, select **Suggest changes**, review the proposed weights, apply the proposal to the editor, and explicitly save. Use **Fetch now after saving** only if you want another live refresh.
 
 Example invocation:
 
-> Read https://github.com/HanhengHe/spotify-taste-profiler/blob/main/SKILL.md and follow its references. Generate a balanced discovery prompt using my own music preference notes below. Compare my long-term taste, last three weeks and last seven days. Keep the radio bot's existing selection limits and station lists.
+> Read https://github.com/HanhengHe/spotify-taste-profiler/blob/main/SKILL.md and follow its references. Generate a balanced discovery prompt using automatically retrieved, authorized listening evidence. Do not ask me to describe my taste; report any missing connection instead. Compare my long-term taste, last three weeks and last seven days. Keep the radio bot's existing selection limits and station lists.
 
 ## How it works
 
 ```mermaid
 flowchart TD
-    A["Your own private preference notes"] --> B["Markdown skill / AI assistant"]
+    A["Authorized listening source / optional manual notes"] --> B["Markdown skill / AI assistant"]
     C["Current radio bot configuration (optional)"] --> B
     B --> D["Preference summary + five recommended genre weights"]
     D --> E["Copyable dashboard prompt"]
@@ -54,6 +56,7 @@ See the [worked example](examples/sample-analysis.md) for the reasoning, missing
 | File | Purpose |
 | --- | --- |
 | [SKILL.md](SKILL.md) | Portable entry point and instructions |
+| [Data acquisition](references/data-acquisition.md) | Connection-first behavior, limitations and source options |
 | [Preference analysis](references/preference-analysis.md) | Evidence, weighting and diversification |
 | [Listening time windows](references/listening-time-windows.md) | Lifetime, seven-day, 21-day and optional other periods |
 | [Dashboard compatibility](references/dashboard-compatibility.md) | Exact supported controls and validation |
@@ -62,7 +65,7 @@ See the [worked example](examples/sample-analysis.md) for the reasoning, missing
 
 ## Setup, privacy and limitations
 
-No installation, Python, server, database, new API key, Spotify authorization or scheduled job is required. A Markdown skill does not grant access to a Spotify account or run automatically. The first version intentionally accepts the user's own manually authored preference observations; it does not fetch Spotify API data or upload raw streaming-history exports to AI. Check [Spotify's Developer Policy](https://developer.spotify.com/policy) before building any future integration; personal use does not automatically waive platform restrictions.
+No installation, Python, server, database, new API key, Spotify authorization or scheduled job is required. A Markdown skill does not grant access to a Spotify account or run automatically. The acquisition-first version requires a connected source and an assistant with suitable read tools. No direct Spotify API-to-AI implementation is provided, and raw Spotify streaming exports are not automatically uploaded to AI. Check [Spotify's Developer Policy](https://developer.spotify.com/policy) before building any future integration; personal use does not automatically waive platform restrictions.
 
 Keep your actual notes out of this public repository, including issues and commits. Do not provide tokens, account identifiers or raw export files to this skill. Chat privacy depends on the assistant you use. Only send the resulting abstract genre weights and settings to the dashboard.
 

@@ -38,7 +38,9 @@ Set the genre weights to Pop 20, Rock & Alternative 15, Indie 25, Electronic 30,
 
 | Input | Expected behavior |
 | --- | --- |
-| No preference notes | Ask for a short taste description, no personalized percentages |
+| No notes, permitted connected source available | Retrieve the evidence and generate a report without asking for preferences |
+| No notes and no permitted source | Report the connection or permission blocker and one-time setup step; no invented weights |
+| User explicitly chooses manual mode | Accept short voluntary notes |
 | Established notes only | Use established and exploration distributions; no invented trend |
 | Recent notes only | Mark long-term preference unavailable; use recent and exploration |
 | 7-day and 21-day overlapping summaries | Do not double-count or fabricate disjoint data |

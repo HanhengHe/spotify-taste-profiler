@@ -1,6 +1,6 @@
 # Private preference notes
 
-Copy into a private chat, not a public repository. Fill only what you know; ordinary prose is fine. Describe your own observations rather than pasting raw Spotify API data or streaming exports.
+Optional manual mode only. Never require this questionnaire for an automatic run. Copy into a private chat, not a public repository. Fill only what you know; ordinary prose is fine. Describe your own observations rather than pasting raw Spotify API data or streaming exports.
 
 - As-of date / timezone:
 - Discovery mode: balanced (default) / recent mood / break the bubble
