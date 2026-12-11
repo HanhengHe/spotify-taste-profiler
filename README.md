@@ -4,6 +4,13 @@
 
 A Markdown-only AI skill that turns your own music preferences into a short, copyable prompt for [spotify-radio-bot](https://github.com/HanhengHe/spotify-radio-bot)'s Radio Discovery dashboard. It compares established taste with your recent seven-day and three-week preferences, without confusing repeated exposure with genuine enjoyment.
 
+## Companion project: spotify-radio-bot
+
+[spotify-radio-bot](https://github.com/HanhengHe/spotify-radio-bot) is the Python playlist engine and optional Cloudflare-hosted Radio Discovery dashboard. It fetches public SiriusXM airplay metadata and refreshes a single Spotify playlist through GitHub Actions. This skill is its optional preference-analysis companion: it turns your own listening observations into a prompt for the dashboard's AI music assistant. Review and save the proposed settings yourself; the skill never changes Spotify or the bot directly.
+
+- [Radio bot setup and dashboard documentation](https://github.com/HanhengHe/spotify-radio-bot#optional-interactive-dashboard--setup-and-usage)
+- [Dashboard deployment guide](https://github.com/HanhengHe/spotify-radio-bot/blob/main/dashboard/README.md)
+
 ## Quick start
 
 1. Open ChatGPT or another assistant that can read this repository. Ask it to read [SKILL.md](SKILL.md) and its linked references. Alternatively, paste those files into your chat or load them into a compatible Agent Skills runtime.
