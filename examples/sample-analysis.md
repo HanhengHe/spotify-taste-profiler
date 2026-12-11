@@ -36,8 +36,14 @@ Set the genre weights to Pop 20, Rock & Alternative 15, Indie 25, Electronic 30,
 
 ## Additional acceptance scenarios
 
+For automatic runs, show the retrieval report first: actual integration/auth status, attempted datasets, returned counts or periods and missing data. The fictional example above uses voluntary manual input, not retrieved listening history.
+
 | Input | Expected behavior |
 | --- | --- |
+| Suitable source available but disconnected | Present secure connect/authorize action first; do not request credentials or a questionnaire |
+| Connected source exposes only top artists | Retrieve the permitted data and use it as labeled affinity evidence; no fabricated weekly trend |
+| Recent records but no lifetime history | Complete report and prompt with actual recent coverage |
+| One read operation fails while another succeeds | Report each result and continue with available evidence |
 | No notes, permitted connected source available | Retrieve the evidence and generate a report without asking for preferences |
 | No notes and no permitted source | Report the connection or permission blocker and one-time setup step; no invented weights |
 | User explicitly chooses manual mode | Accept short voluntary notes |

@@ -13,10 +13,10 @@ A Markdown-only AI skill that turns your own music preferences into a short, cop
 
 ## Quick start
 
-**Automatic acquisition is the intended workflow.** See [data acquisition](references/data-acquisition.md) for the source requirements. This Markdown skill cannot itself create an authenticated connection or bypass a provider's terms. Direct Spotify API-to-AI profiling is not currently supported; manual mode is optional, not a default questionnaire.
+**Authentication → capability discovery → fetch available data → coverage report → dashboard prompt.** See [data acquisition](references/data-acquisition.md). Use an approved Spotify integration first if it exposes relevant authorized read operations. If authorization is needed, present the available secure connection step. Partial history is enough; complete lifetime history is not required. A Markdown skill does not install a connector or create OAuth credentials, and the provider's terms still apply. Manual mode is optional, not a default questionnaire.
 
 1. Open ChatGPT or another assistant that can read this repository. Ask it to read [SKILL.md](SKILL.md) and its linked references. Alternatively, paste those files into your chat or load them into a compatible Agent Skills runtime.
-2. Ask the assistant to discover and use an authorized listening-data source first. If one is unavailable, it should explain the exact connection or permission blocker. Use the [input template](templates/preference-input.md) only if you explicitly prefer manual mode.
+2. Ask the assistant to discover Spotify or another authorized source, request secure account authorization if needed, inspect the actual read capabilities and fetch all relevant permitted evidence available. It should report what was fetched and continue with partial data. If no usable evidence is available, it should identify the specific blocker and setup action. Use the [input template](templates/preference-input.md) only if you explicitly prefer manual mode.
 3. Ask for a balanced, recent-mood, or break-the-bubble discovery prompt.
 4. Copy the generated prompt into the **AI music assistant** in your existing radio dashboard, select **Suggest changes**, review the proposed weights, apply the proposal to the editor, and explicitly save. Use **Fetch now after saving** only if you want another live refresh.
 

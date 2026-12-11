@@ -27,4 +27,4 @@ For an as-of date of December 11, 2026, complete local days are December 4–10 
 
 ## Input acquisition
 
-Follow [data acquisition](data-acquisition.md). Automatically retrieve listening evidence from an authorized source when available; preserve actual coverage and timestamps. This repository does not supply a Spotify OAuth connector or direct API-to-AI integration. Manual preference notes are an explicitly selected fallback only. Do not request a questionnaire simply because a source is unavailable.
+Follow [data acquisition](data-acquisition.md). Automatically retrieve listening evidence from an authorized source when available; preserve actual coverage and timestamps. This repository does not supply a Spotify OAuth connector or direct API-to-AI integration. Discover approved runtime integrations and offer secure authorization if available. Approximate top-item windows and partial recent history are useful; label the actual coverage and continue even if lifetime or exact weekly history is unavailable. Manual preference notes are an explicitly selected fallback only. Do not request a questionnaire simply because a source is unavailable.

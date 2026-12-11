@@ -11,7 +11,13 @@ Produce a useful, reviewable discovery prompt, not a playlist. Read the referenc
 
 ## Acquisition-first (mandatory)
 
-Read [data acquisition](references/data-acquisition.md) and follow its source-selection and coverage checks. Discover available read-only tools. If a permitted source is connected, retrieve evidence and complete the report in the current run, without a preference questionnaire. If connection or permission is missing, state the exact blocker and the one-time setup needed; do not pretend that manual taste notes are the requested automated workflow. Use manual notes only if the user explicitly chooses manual mode. Do not return fictional personalized weights.
+1. **Authenticate:** discover the Spotify connector or another authorized music-data tool. Prefer Spotify when an approved integration supports the intended use. If a suitable tool exists but is disconnected, ask the user to connect through its secure authorization UI. Request only necessary read access. The skill invocation expresses the desired task, not authorization to connect an account or grant new permissions.
+2. **Discover capabilities:** inspect the actual exposed tools, scopes and provider conditions. Do not infer capabilities from the provider name or assume that an endpoint in public documentation is callable. Do not report a blanket connection failure before checking the available actions.
+3. **Fetch:** call the supported, authorized read methods in the current run. Try recent listening, top tracks/artists at available time ranges, and saved tracks or an approved preference summary. Retrieve only data needed and permitted for this purpose. Continue when any useful evidence is available; missing lifetime or exact weekly history is not a blocker. Handle partial success and endpoint errors independently.
+4. **Report retrieval:** provide a short table with source, dataset, requested window, actual coverage or returned count, and status (retrieved / partial / unavailable / authorization required). Never invent counts, dates, permissions or a successful call. If a read-only tool is unavailable, distinguish that from an expired session, a denied scope, or a provider-use restriction.
+5. **Analyze and deliver:** use the retrieved evidence to produce the report and the dashboard-ready prompt immediately. If all useful sources are inaccessible or disallowed for the intended use, explain the actual blocker and offer the specific available authorization action or setup path. Do not ask a taste questionnaire, require lifetime history, or output fabricated personalized weights.
+
+Follow [data acquisition](references/data-acquisition.md) for the precise decision tree. Manual mode is opt-in only. Use an approved provider integration within its granted permissions; do not assume public API terms are waived by personal use.
 
 ## Read
 
@@ -34,7 +40,7 @@ Use [the input template](templates/preference-input.md) only in explicitly selec
 
 Use the user's language for the analysis; output a concise English dashboard prompt unless requested otherwise.
 
-- **Coverage:** as-of date, windows actually supplied, confidence (low/moderate/high) and why.
+- **Retrieval report:** source and authentication status, datasets attempted, actual date coverage/counts, missing windows and reason. Then state as-of date and confidence (low/moderate/high).
 - **Taste changes:** established preferences, recent shifts, fatigue and exploration opportunity. No unsupported claims.
 - **Recommended mix:** a table of group, baseline (if known), proposed integer weight and brief rationale; total 100.
 - **Dashboard prompt:** one standalone copyable plain-text paragraph with exact weights, preserved station lists and settings. Include only requested supported changes.

@@ -1,36 +1,50 @@
-# Automatic data acquisition
+# Authentication, capability discovery and retrieval
 
-The user's expected interaction is one instruction, followed by a completed report and dashboard prompt. A preference questionnaire is not the default.
+The intended user experience is one request, one-time authorization if needed, then retrieval and a completed dashboard prompt. Do not require a questionnaire or complete lifetime history.
 
-## Source discovery
+## Decision tree
 
-1. Inspect the runtime's available listening-history tools and connected accounts. If a source is authorized for this purpose, use its documented read methods. Never assume that a GitHub link, an existing playlist-write credential, or a Spotify login in another app grants access here.
-2. Confirm the data provider permits the intended AI-assisted analysis. If no permitted connected source is available, explain what is missing and how it can be configured once. Do not silently switch to manual preference notes or scrape a logged-in Spotify page.
-3. If an authorized source is available, retrieve actual coverage, recent events and longer-term summaries; use available pagination and timezone bounds. If only partial coverage exists, generate a partial report and clearly identify what is missing. Distinguish explicit likes from listening frequency and never infer skips, full playback or deliberate selection when the source does not provide them.
-4. Do not ask for passwords, OAuth secrets or tokens in chat. Never persist listening histories in the public repositories. Never save the resulting settings or change a playlist.
+1. Discover actual available music-account tools and check whether a suitable approved Spotify integration is installed or connectable. Use the runtime's integration discovery, not a generic web search for the user's private account data. Other permitted listening sources are acceptable if the user chooses them.
+2. If disconnected, present the runtime's supported OAuth/connect action and ask the user to authorize the minimum read access needed. If already connected, proceed directly. If authentication fails, offer the supported reconnect flow. Never ask for passwords, client secrets, refresh tokens or access tokens in chat. A successful login does not mean every API capability is exposed.
+3. Inspect the integration's documented operations and access restrictions. Determine whether it offers recent history, top artists/tracks, liked tracks, or a provider-generated taste summary. Only call methods the runtime actually supports and whose provider permissions permit this analysis. A Spotify integration approved for AI recommendations may have different capabilities and permissions from a self-built Spotify API client; verify rather than assume.
+4. Fetch relevant available evidence using the tool's documented arguments. For recent timestamped events, use supported pagination, deduplicate by stable event identity where possible, and stop at the requested start date or actual source boundary. Do not repeatedly retry authorization failures or unsupported methods. For rate limits, respect retry instructions. Never alter Spotify or the radio bot.
+5. If any useful evidence is retrieved, continue with it. No lifetime history, no exact 7/21-day history, missing liked tracks or missing genre metadata are individual limitations, not automatically fatal. Use approximate top-item windows as labeled proxies, not as invented weekly records. If there is only a provider-generated taste summary, use it within its permitted purpose and mark exact history unavailable. No unsupported claims of skips, intentional playback, completion, or full coverage.
+6. If no usable evidence exists, explain whether the issue is no installed/available connector, missing authorization, missing exposed read actions, a provider-use restriction, or an actual retrieval error. Offer the specific secure connection step if available; otherwise explain the missing integration. Never pretend the Markdown file can perform OAuth or call arbitrary authenticated HTTPS endpoints.
 
-## Spotify Web API: technical capability versus permitted use
+## Capability checklist (Spotify Web API reference)
 
-The official endpoints include:
+These are documented Web API capabilities, not a promise that an assistant connector exposes them.
 
-| Endpoint | OAuth scope | Data |
-| --- | --- | --- |
-| GET /v1/me/player/recently-played | user-read-recently-played | Recent playback records; up to 50 per request; timestamp cursors do not guarantee complete historical coverage |
-| GET /v1/me/top/artists and /v1/me/top/tracks | user-top-read | Calculated affinity, approximate 4-week, 6-month and 1-year windows |
-| GET /v1/me/tracks | user-library-read | Saved tracks |
+| Dataset | Endpoint | Read scope | Coverage |
+| --- | --- | --- | --- |
+| Recent plays | GET /v1/me/player/recently-played | user-read-recently-played | Timestamped recent records; up to 50 per request; pagination is not a guarantee of full history |
+| Top artists/tracks | GET /v1/me/top/{type} | user-top-read | Calculated affinity: short ~4 weeks, medium ~6 months, long ~1 year |
+| Saved tracks | GET /v1/me/tracks | user-library-read | Saved library, not listening counts |
+| Complete lifetime plays | Not supplied by standard Web API | — | Optional, never required |
 
-See [recently played](https://developer.spotify.com/personal/documentation/web-api/reference/get-recently-played), [top items](https://developer.spotify.com/personal/documentation/web-api/reference/get-users-top-artists-and-tracks), and [developer policy](https://developer.spotify.com/policy). The existing radio bot uses playlist-write permissions; those do not imply the scopes above.
+Official references: [scopes](https://developer.spotify.com/personal/documentation/web-api/concepts/scopes), [recent plays](https://developer.spotify.com/personal/documentation/web-api/reference/get-recently-played), [top items](https://developer.spotify.com/personal/documentation/web-api/reference/get-users-top-artists-and-tracks).
 
-Spotify's developer restrictions cover analyzing service/content data to build profiles and ingesting Spotify content into AI models. The updated personal developer policy published in December 2026 takes effect January 7, 2027; these restrictions also existed in prior policy. Do not assume user consent, personal use, local aggregation or a read-only token removes those restrictions. No direct Spotify API-to-AI implementation is supplied. A permitted integration would require a suitable authenticated tool and confirmation that the proposed use is allowed.
+The existing radio bot has playlist-write credentials, which are separate from this read-only workflow. Do not reuse or expose them.
 
-## Potential alternate source
+## Provider conditions
 
-[ListenBrainz](https://listenbrainz.org/add-data/) supports connecting music services and submitting listening events, and provides [history APIs](https://listenbrainz.readthedocs.io/en/latest/users/api/core.html) and [history exports](https://listenbrainz.readthedocs.io/en/latest/users/api/export.html). Its own [terms](https://listenbrainz.org/terms-of-service/) describe public listen data under CC0. This may provide a source of user-owned listening-event records suitable for the workflow, subject to relevant upstream and source terms. **Listening history is public on ListenBrainz.** Never connect or import a user's history there without their explicit informed choice. Do not treat third-party services as a way to evade Spotify restrictions.
+Spotify's [developer policy](https://developer.spotify.com/personal/documentation/policy) and [developer terms](https://developer.spotify.com/terms) restrict profile-building and AI ingestion of Spotify API content. A personal app, user authorization, or read-only scope is not by itself an exception. Use an approved integration whose permitted functionality covers the task; do not assume that its privileges extend to arbitrary raw API requests. This repository supplies instructions, not a direct Spotify OAuth client, custom connector, or special provider authorization.
 
-This source is a proposed option, not an installed integration. Once configured, a compatible runtime could retrieve permitted listening records by username or through an authorized export, use the timestamps to compute coverage for the last 7 and 21 days and the full recorded period, and use independent permitted genre metadata if needed. All-time means all recorded history, not lifetime Spotify listening unless verified.
+## Retrieval report (required)
 
-## Missing source response
+Report real results before presenting analysis.
 
-State: "Automatic listening-data retrieval is unavailable because [specific reason]. To run this skill without a questionnaire, configure [supported authorized source/tool]. No personalized weights were generated." If a source is available but lacks a particular window, continue using the evidence it does provide.
+| Dataset | Status | Actual coverage / count | Note |
+| --- | --- | --- | --- |
+| Authentication | connected / required / unavailable | — | Integration actually used |
+| Recent history | retrieved / partial / unavailable | Actual dates and returned count | Reason if incomplete |
+| Top items | retrieved / partial / unavailable | Actual available affinity windows | Not lifetime counts |
+| Saved tracks / taste summary | retrieved / partial / unavailable | Returned count or summary coverage | Separate evidence |
 
-Manual notes remain available only when requested. No automatic source is bundled with this Markdown repository.
+These are format placeholders. Never output them as successful retrieval without checking. If a dataset is inaccessible, continue with any useful available datasets. If nothing is available, report the blocker and one-time action instead of fictional weights.
+
+## Other optional sources
+
+If the user already uses an independent, permitted listening-history service, discover its available read capabilities. [ListenBrainz](https://listenbrainz.org/) is one possible source, subject to its and upstream terms. Its listening history is public; do not connect/import without informed consent. Do not push this option when an approved Spotify integration can provide useful evidence. A user may also independently supply a permitted personal-data export or provider-generated preference summary, with appropriate privacy review. Do not automatically upload raw Spotify API responses to AI or request unnecessary personal fields.
+
+Manual notes are optional only if explicitly chosen.
